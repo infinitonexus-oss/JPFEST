@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wishlist</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+background: radial-gradient(circle at top, #0a1f44, #050b1a);
+color:white;
+font-family:'Playfair Display', serif;
+display:flex;
+flex-direction:column;
+align-items:center;
+text-align:center;
+padding:30px;
+overflow-x:hidden;
+}
+
+/* ANIMACIÓN */
+.fade{
+opacity:0;
+transform:translateY(40px);
+animation:fadeIn 1.5s ease forwards;
+}
+
+@keyframes fadeIn{
+to{opacity:1;transform:translateY(0);}
+}
+
+/* TITULO */
+h1{
+font-size:2.5rem;
+margin-bottom:10px;
+}
+
+.gold{color:#f5c542;}
+
+/* TEXTO */
+p{
+max-width:600px;
+margin:10px 0;
+line-height:1.6;
+font-size:0.95rem;
+}
+
+/* CONTENEDOR IMAGEN */
+.imgBox{
+margin-top:25px;
+border-radius:25px;
+overflow:hidden;
+box-shadow:0 0 40px rgba(245,197,66,0.15);
+transition:0.5s;
+
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+/* IMAGEN CENTRADA 9:16 */
+.imgBox img{
+width:100%;
+max-width:320px;
+aspect-ratio:9/16;
+object-fit:cover;
+border-radius:20px;
+}
+
+/* HOVER */
+.imgBox:hover{
+transform:scale(1.03);
+box-shadow:0 0 60px rgba(245,197,66,0.3);
+}
+
+/* TEXTO EXTRA */
+.extra{
+margin-top:25px;
+opacity:0.9;
+}
+
+.extra p{
+font-size:0.9rem;
+line-height:1.7;
+}
+
+/* BOTÓN */
+.btn{
+margin-top:30px;
+padding:12px 25px;
+background:linear-gradient(45deg,#f5c542,#fff);
+color:black;
+border-radius:20px;
+text-decoration:none;
+font-size:0.9rem;
+}
+
+/* LÍNEA */
+.line{
+width:80px;
+height:2px;
+background:#f5c542;
+margin:15px auto;
+opacity:0.6;
+}
+</style>
+</head>
+
+<body>
+
+<div class="fade">
+
+<h1 class="gold">Wishlist</h1>
+
+<div class="line"></div>
+
+<p>
+Para quienes han preguntado o desean tener una referencia más personal,
+he reunido algunos elementos que encajan con mi estilo.
+</p>
+
+<p>
+No es necesario en absoluto, pero cualquier detalle siempre se aprecia.
+</p>
+
+<div class="imgBox">
+<img src="wishlist.jpeg" alt="wishlist">
+</div>
+
+<!-- TEXTO ABAJO -->
+<div class="extra">
+<p class="gold">Otras ideas</p>
+
+<p>
+🎁 Detalles personales o creativos <br>
+💸 Apoyo libre (si así lo prefieres) <br>
+
+</p>
+</div>
+
+<a href="index.html" class="btn">Regresar</a>
+
+</div>
+
+</body>
+</html>

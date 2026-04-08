@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JP FEST</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+
+body{
+    background: radial-gradient(circle at top, #0a1f44, #050b1a);
+    color:white;
+    font-family:'Playfair Display', serif;
+}
+
+/* BLOQUEO */
+#lockScreen{
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:#050b1a;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    z-index:9999;
+    text-align:center;
+    transition:0.8s; 
+}
+
+/* INPUTS */
+input{
+    padding:10px;
+    margin:10px;
+    border:none;
+    border-radius:10px;
+    text-align:center;
+}
+
+/* BOTONES */
+.btn{
+    margin-top:20px;
+    padding:12px 25px;
+    background:linear-gradient(45deg,#f5c542,#fff);
+    color:black;
+    border-radius:20px;
+    cursor:pointer;
+}
+
+/* SECCIONES */
+section{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:40px;
+    opacity:0;
+    transform:translateY(80px);
+    transition:1.2s;
+}
+
+section.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+h1{font-size:3rem;}
+.gold{color:#f5c542;}
+
+p{
+    max-width:700px;
+    margin:10px 0;
+    line-height:1.6;
+}
+
+/* CONTADOR */
+#countdown{
+    font-size:1.4rem;
+    color:#f5c542;
+}
+
+/* BURBUJAS */
+.bubbles{
+    position:fixed;
+    width:100%;
+    height:100%;
+    top:0;
+    left:0;
+    overflow:hidden;
+    z-index:-1;
+}
+
+.bubbles span{
+    position:absolute;
+    bottom:-100px;
+    width:20px;
+    height:20px;
+    background:rgba(255,255,255,0.15);
+    border-radius:50%;
+    animation:rise 15s infinite;
+}
+
+@keyframes rise{
+    0%{transform:translateY(0) scale(0.5);}
+    100%{transform:translateY(-110vh) scale(1);}
+}
+
+/* SHAKE PRO */
+.shake{
+    animation:shake 0.4s;
+}
+
+@keyframes shake{
+    0%{transform:translateX(0);}
+    25%{transform:translateX(-6px);}
+    50%{transform:translateX(6px);}
+    75%{transform:translateX(-6px);}
+    100%{transform:translateX(0);}
+}
+
+.pista{
+    font-size:0.75rem;
+    color:#f5c542;
+    opacity:0.6;
+    cursor:pointer;
+    margin-top:10px;
+    transition:0.3s;
+}
+
+.pista:hover{
+    opacity:1;
+    text-shadow:0 0 8px #f5c542;
+}
+</style>
+</head>
+
+<body>
+
+<!-- MUSICA -->
+<audio id="music" loop playsinline>
+<source src="Metro Boomin, Travis Scott, & Young Thug - Trance - (320 Kbps).mp3" type="audio/mpeg">
+</audio>
+
+<!-- BURBUJAS -->
+<div class="bubbles">
+<span style="left:10%;animation-duration:12s;"></span>
+<span style="left:20%;animation-duration:18s;"></span>
+<span style="left:35%;animation-duration:10s;"></span>
+<span style="left:50%;animation-duration:14s;"></span>
+<span style="left:65%;animation-duration:16s;"></span>
+<span style="left:80%;animation-duration:11s;"></span>
+</div>
+
+<!-- 🔒 LOCK -->
+<div id="lockScreen">
+<h1 class="gold">MIS XVII JP</h1>
+<p>Estas invitado a formar parte del JPFEST  -  Tendras que adivinar el codigo por tu cuenta</p> 
+<p>(Si no puedes adivinar manda un mensaje en privado)</p>
+
+<input type="text" id="nameInput" placeholder="Tu nombre">
+<input type="password" id="passInput" placeholder="Código">
+
+<button class="btn" onclick="checkAccess()">Entrar</button>
+
+<p id="error"></p>
+
+<p class="pista" onclick="toggleHint()">Pista</p>
+
+<p id="hint" style="display:none;"></p>
+
+</div>
+
+<!-- CONTENIDO -->
+<div id="content" style="display:none;">
+
+<section>
+<h1 class="gold" id="welcome"></h1>
+<p id="personalText"></p>
+
+<p>
+Estás invitado a formar parte de una celebración especial, pensada para
+disfrutar, convivir y crear un momento diferente en un ambiente cuidado,
+con una vibra única y personas que realmente valen la pena.
+</p>
+</section>
+
+<section>
+<h1 class="gold">MIS 17 AÑOS</h1>
+<p>
+Cumplir un año más siempre es importante, pero este en particular quiero
+vivirlo de una forma distinta, rodeado de un ambiente auténtico.
+</p>
+<p>
+La intención no es solo hacer una fiesta, sino crear un espacio donde todos
+puedan sentirse cómodos, relajarse y disfrutar el momento.
+</p>
+</section>
+
+<section>
+<h1>Cuenta regresiva</h1>
+<div id="countdown"></div>
+</section>
+
+<section>
+<h1>Detalles</h1>
+<p class="gold">
+📅 Domingo 26 de julio <br>
+⏰ 5:30 PM  a  11:30 PM <br>
+👕 Traje de baño + tu ropa (no olvides traer tu toalla y chanclas)
+</p>
+
+<p>
+Se recomienda PUNTUALIDAD para disfrutar tanto la tarde como la transición
+hacia la noche, donde el ambiente se vuelve aún mejor.
+</p>
+</section>
+
+<section>
+<h1>Ubicación</h1>
+<p>
+Esta es la direccion para que nadie se pierda en el camino.
+</p>
+<a class="btn" href="https://maps.app.goo.gl/WS74pWmgyAYsy9TR8?g_st=iw" target="_blank">Ver ubicación</a>
+</section>
+
+<section>
+<h1>Confirmación</h1>
+
+<input type="text" id="nombre" placeholder="Escribe tu nombre">
+
+<button class="btn" onclick="enviarWhatsApp(true)">Voy 🎉</button>
+<button class="btn" onclick="enviarWhatsApp(false)">No voy 😔</button>
+
+</section>
+
+<section>
+<h1>Wishlist</h1>
+
+<p>
+Si quieres traer algun detalle se aprecia un monton,
+aquí tienes algunas ideas, pero lo mas importante es
+que vengas y disfrutemos:
+</p>
+
+<a class="btn" href="WISHLIST.html">Ver wishlist</a>
+
+</section>
+
+<section>
+<h1 class="gold">Nos vemos ahí</h1>
+<p>
+Será un dia pensado para disfrutar, compartir con las personas correctas
+y crear recuerdos que realmente valgan la pena.
+</p>
+</section>
+
+</div>
+
+<script>
+
+function playMusic(){
+    const music=document.getElementById("music");
+    music.volume=0;
+
+    setTimeout(()=>{
+        music.play().catch(()=>{});
+    },200);
+
+    let vol=0;
+    let fade=setInterval(()=>{
+        if(vol<1){
+            vol+=0.05;
+            music.volume=vol;
+        }else{
+            clearInterval(fade);
+        }
+    },200);
+}
+
+/* PASSWORD */
+const password="100709";
+
+/* ACCESO */
+function checkAccess(){
+const name=document.getElementById("nameInput").value;
+const pass=document.getElementById("passInput").value;
+
+if(pass===password){
+let lock=document.getElementById("lockScreen");
+lock.style.opacity="0";
+
+setTimeout(()=>{
+    lock.style.display="none";
+},800);
+document.getElementById("content").style.display="block";
+
+document.getElementById("welcome").innerText="JP FEST";
+document.getElementById("personalText").innerText=
+"Hola "+name+", esta invitación es exclusivamente para ti.";
+
+playMusic();
+
+}else{
+document.getElementById("error").innerText="Código incorrecto";
+
+let error=document.getElementById("error");
+error.classList.add("shake");
+
+setTimeout(()=>{
+    error.classList.remove("shake");
+},400);
+}
+}
+
+/* WHATSAPP */
+function enviarWhatsApp(asiste) {
+    var nombre = document.getElementById("nombre").value;
+
+    if(nombre === "") {
+        alert("Por favor escribe tu nombre");
+        return;
+    }
+
+    var mensaje = "";
+
+    if(asiste) {
+        mensaje = "Juan yo " + nombre + "confirmo mi asistencia para ir al JPFEST";
+    } else {
+        mensaje = "No podré asistir al JPFEST - " + nombre;
+    }
+
+    var numero = "5215641562246"; // 👈 CAMBIA ESTO
+
+    var url = "https://wa.me/" + numero + "?text=" + encodeURIComponent(mensaje);
+
+    window.open(url, "_blank");
+}
+
+/* SCROLL */
+const sections=document.querySelectorAll("section");
+
+window.addEventListener("scroll",()=>{
+sections.forEach(sec=>{
+if(sec.getBoundingClientRect().top < window.innerHeight*0.85){
+sec.classList.add("show");
+}
+});
+});
+
+/* CONTADOR (ARREGLADO) */
+const eventDate=new Date("July 26, 2026 17:30:00").getTime();
+
+setInterval(()=>{
+const now=new Date().getTime();
+const diff=eventDate-now;
+
+const d=Math.floor(diff/(1000*60*60*24));
+const h=Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+const m=Math.floor((diff%(1000*60*60))/(1000*60));
+const s=Math.floor((diff%(1000*60))/1000);
+
+document.getElementById("countdown").innerHTML =
+d+"d "+h+"h "+m+"m "+s+"s";
+
+},1000);
+
+const hintText="🧙‍♂️ Antiguo es el código que guardo yo... seis cifras sellan este portón... la fecha en que nací es la razón... dia mes y año debes de colocar sin error... y aunque no los veas, los ceros también son parte de la solucion...";
+let i=0;
+
+function escribirPista(){
+    if(i<hintText.length){
+        document.getElementById("hint").innerHTML += hintText.charAt(i);
+        i++;
+        setTimeout(escribirPista,40);
+    }
+}
+
+function toggleHint(){
+    const hint=document.getElementById("hint");
+
+    if(hint.style.display==="none"){
+        hint.style.display="block";
+        hint.innerHTML="";
+        i=0;
+        escribirPista();
+    }else{
+        hint.style.display="none";
+        hint.innerHTML="";
+    }
+}
+
+</script>
+
+</body>
+</html>
